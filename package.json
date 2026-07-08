@@ -1,7 +1,7 @@
 {
   "name": "gcrash",
   "private": true,
-  "version": "1.0.0-alpha",
+  "version": "1.1.0",
   "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "electron:dev": "concurrently \"npm run dev\" \"wait-on tcp:5173 && cross-env NODE_ENV=development electron .\"",
-    "electron:build": "npm run build && electron-builder"
+    "electron:build": "npm run build && electron-builder",
+    "electron:publish": "npm run build && electron-builder -p always"
   },
   "build": {
     "appId": "com.gcrash.app",

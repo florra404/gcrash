@@ -1,7 +1,7 @@
 // src/App.tsx
 import { useState, useEffect } from 'react';
-import { DragDropContext } from '@hello-pangea/dnd';
-import { Plus, Settings } from 'lucide-react';
+import { DragDropContext, type DropResult } from '@hello-pangea/dnd';
+import { Plus, Settings, LayoutList, LayoutGrid } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 // Хуки
@@ -18,7 +18,6 @@ import { ZoneGallery } from './components/ZoneGallery';
 import { SettingsModal } from './components/SettingsModal';
 
 function App() {
-  // Подключаем наши умные хуки
   const { queue, onDragEnd, addGame, sortWithAI, performMenuAction } = useGames();
   const { appVersion, updateStatus, isUpdateReady, checkForUpdates, restartApp } = useElectron();
 
@@ -28,6 +27,9 @@ function App() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [menu, setMenu] = useState({ isOpen: false, x: 0, y: 0, gameId: null as string | null });
+  
+  // НОВОЕ: Состояние для компактного вида
+  const [isCompact, setIsCompact] = useState(false);
 
   // Скрытие контекстного меню при клике мимо
   useEffect(() => {
@@ -39,7 +41,7 @@ function App() {
   // Перехват клавиш для невидимого поиска
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (isModalOpen || isSettingsOpen) return; // Не ищем, если открыты окна
+      if (isModalOpen || isSettingsOpen) return;
       if (e.key === 'Escape') return setSearchQuery('');
       if (e.key === 'Backspace') return setSearchQuery(prev => prev.slice(0, -1));
       if (e.key.length === 1 && e.key.match(/[a-zA-Z0-а-яА-Я0-9\s-]/)) {
@@ -70,13 +72,26 @@ function App() {
         <button className={activeZone === 'graveyard' ? 'active' : ''} onClick={() => setActiveZone('graveyard')}>Кладбище</button>
       </div>
 
-      {/* --- КНОПКА НАСТРОЕК --- */}
-      <button 
-        onClick={() => setIsSettingsOpen(true)}
-        style={{ position: 'absolute', top: 40, right: 40, background: 'rgba(24, 24, 27, 0.6)', border: '1px solid rgba(255,255,255,0.05)', color: '#a1a1aa', cursor: 'pointer', zIndex: 100, padding: '8px', borderRadius: '50%', transition: 'all 0.3s', backdropFilter: 'blur(12px)' }}
-      >
-        <Settings size={20} />
-      </button>
+      {/* --- КНОПКИ В ПРАВОМ ВЕРХНЕМ УГЛУ --- */}
+      <div style={{ position: 'absolute', top: 40, right: 40, display: 'flex', gap: '10px', zIndex: 100 }}>
+        {/* Кнопка Компактного вида (показываем только в Потоке) */}
+        {activeZone === 'flow' && (
+          <button 
+            onClick={() => setIsCompact(!isCompact)}
+            style={{ background: 'rgba(24, 24, 27, 0.6)', border: '1px solid rgba(255,255,255,0.05)', color: isCompact ? '#a78bfa' : '#a1a1aa', cursor: 'pointer', padding: '8px', borderRadius: '50%', transition: 'all 0.3s', backdropFilter: 'blur(12px)' }}
+            title={isCompact ? "Вернуть галерею" : "Включить компактный список"}
+          >
+            {isCompact ? <LayoutList size={20} /> : <LayoutGrid size={20} />}
+          </button>
+        )}
+
+        <button 
+          onClick={() => setIsSettingsOpen(true)}
+          style={{ background: 'rgba(24, 24, 27, 0.6)', border: '1px solid rgba(255,255,255,0.05)', color: '#a1a1aa', cursor: 'pointer', padding: '8px', borderRadius: '50%', transition: 'all 0.3s', backdropFilter: 'blur(12px)' }}
+        >
+          <Settings size={20} />
+        </button>
+      </div>
 
       {/* --- ПОИСК --- */}
       <AnimatePresence>
@@ -121,7 +136,12 @@ function App() {
       {/* --- РЕНДЕР ЗОН --- */}
       {activeZone === 'flow' && (
         <DragDropContext onDragEnd={onDragEnd}>
-          <ProgressionFlow games={flowGames} onCardRightClick={handleRightClick} searchQuery={searchQuery} />
+          <ProgressionFlow 
+            games={flowGames} 
+            onCardRightClick={handleRightClick} 
+            searchQuery={searchQuery} 
+            isCompact={isCompact} // ПЕРЕДАЕМ ПРОПС
+          />
         </DragDropContext>
       )}
       {activeZone === 'fame' && <ZoneGallery games={fameGames} zoneType="fame" searchQuery={searchQuery} />}

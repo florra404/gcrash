@@ -15,20 +15,26 @@ type Game = {
 type Props = {
   games: Game[];
   onCardRightClick: (e: React.MouseEvent, gameId: string) => void;
-  searchQuery: string; // НОВЫЙ ПРОП
+  searchQuery: string;
+  isCompact: boolean; // Получаем состояние вида
 };
 
-export const ProgressionFlow = ({ games, onCardRightClick, searchQuery }: Props) => {
+export const ProgressionFlow = ({ games, onCardRightClick, searchQuery, isCompact }: Props) => {
   return (
-    <div className="flow-container">
+    <div className={`flow-container ${isCompact ? 'compact' : ''}`}>
       <div className="flow-track"></div>
 
-      <Droppable droppableId="queue-flow" direction="horizontal">
+      {/* Меняем направление Drag&Drop в зависимости от режима */}
+      <Droppable droppableId="queue-flow" direction={isCompact ? "vertical" : "horizontal"}>
         {(provided) => (
-          <div className="flow-items" {...provided.droppableProps} ref={provided.innerRef}>
+          <div 
+            className={`flow-items ${isCompact ? 'compact' : ''}`} 
+            {...provided.droppableProps} 
+            ref={provided.innerRef}
+          >
             {games.map((game, index) => {
               
-              // --- ЛОГИКА ФИЛЬТРАЦИИ ---
+              // Логика поиска
               const q = searchQuery.toLowerCase();
               const isMatch = q === '' || 
                               game.name.toLowerCase().includes(q) || 
@@ -41,10 +47,14 @@ export const ProgressionFlow = ({ games, onCardRightClick, searchQuery }: Props)
                       ref={provided.innerRef}
                       {...provided.draggableProps}
                       {...provided.dragHandleProps}
-                      style={{ ...provided.draggableProps.style, padding: '0 20px' }}
+                      style={{ 
+                        ...provided.draggableProps.style, 
+                        // Меньше отступов в компактном виде
+                        padding: isCompact ? '0 10px' : '0 20px',
+                        marginBottom: isCompact ? '8px' : '0' 
+                      }}
                     >
                       <div 
-                        // ДОБАВЛЯЕМ КЛАСС 'dimmed', ЕСЛИ ИГРА НЕ ПОДХОДИТ ПОД ПОИСК
                         className={`game-card priority-${game.priority} ${snapshot.isDragging ? 'is-dragging' : ''} ${!isMatch ? 'dimmed' : ''}`}
                         onContextMenu={(e) => onCardRightClick(e, game.id)}
                       >
@@ -69,7 +79,8 @@ export const ProgressionFlow = ({ games, onCardRightClick, searchQuery }: Props)
                           </div>
                         </div>
 
-                        <div className="anchor-point"></div>
+                        {/* Прячем якорь привязки в компактном режиме */}
+                        {!isCompact && <div className="anchor-point"></div>}
                       </div>
                     </div>
                   )}

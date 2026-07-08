@@ -1,0 +1,79 @@
+// src/styles/AiCore.scss
+@use './variables' as *;
+
+.ai-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  
+  // Эффект стекла для самого ядра
+  background: rgba(24, 24, 27, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba($accent, 0.4);
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+
+  .core-inner {
+    text-align: center;
+    color: $text-main;
+    z-index: 2;
+    
+    .logo-text {
+      display: block;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: -1px;
+      text-shadow: 0 0 15px rgba($accent, 0.8);
+    }
+    
+    .logo-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: $accent-hover;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+  }
+
+  // Декоративные кольца
+  .core-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed rgba($accent, 0.3);
+    pointer-events: none;
+  }
+
+  .ring-1 {
+    width: 220px;
+    height: 220px;
+    animation: spin 20s linear infinite;
+  }
+
+  .ring-2 {
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    animation: spin-reverse 30s linear infinite;
+  }
+}
+
+// Анимации вращения колец
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}

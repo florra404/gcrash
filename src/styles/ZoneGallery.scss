@@ -1,0 +1,140 @@
+// src/styles/ZoneGallery.scss
+@use './variables' as *;
+
+.zone-gallery-container {
+  position: absolute;
+  top: 120px;
+  left: 0;
+  width: 100vw;
+  height: calc(100vh - 120px);
+  padding: 40px 80px;
+  overflow-y: auto;
+  z-index: 10;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+  }
+
+  .empty-state {
+    text-align: center;
+    color: $text-muted;
+    font-size: 16px;
+    margin-top: 20vh;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+  }
+
+  // Стилизуем карточки, забирая базу из Потока, но без DND
+  .static-game-card {
+    position: relative;
+    height: 200px;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      .card-visuals .card-bg {
+        transform: scale(1.08);
+        opacity: 0.6;
+      }
+    }
+
+    .card-visuals {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 15, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      
+      .card-bg {
+        width: 100%; height: 100%;
+        background-size: cover; background-position: center;
+        opacity: 0.4; transition: all 0.6s ease;
+      }
+      .card-overlay {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(180deg, rgba(9,9,11,0.1) 0%, rgba(9,9,11,0.95) 100%);
+      }
+    }
+
+    .card-content {
+      position: relative; z-index: 2; padding: 20px; height: 100%;
+      display: flex; flex-direction: column; justify-content: space-between;
+
+      .card-header { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+      .game-title { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px; line-height: 1.2; }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+      .tag { font-size: 10px; padding: 4px 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; color: #e4e4e7; backdrop-filter: blur(4px); }
+    }
+  }
+
+  // --- МАГИЯ ЗОН ---
+  
+  // ЗАЛ СЛАВЫ
+  &.fame {
+    .static-game-card {
+      .card-visuals { border-color: rgba(234, 179, 8, 0.4); box-shadow: 0 10px 30px rgba(234, 179, 8, 0.1); }
+      .status { color: #eab308; text-shadow: 0 0 10px rgba(234, 179, 8, 0.5); }
+      .progress { color: #fef08a; }
+    }
+  }
+
+  // КЛАДБИЩЕ
+  &.graveyard {
+    .static-game-card {
+      filter: grayscale(80%) brightness(0.7); // Делаем серым и тусклым
+      &:hover { filter: grayscale(0%) brightness(1); } // Возвращаем цвет при наведении
+      .card-visuals { border-color: rgba(255, 255, 255, 0.02); }
+      .status { color: #71717a; }
+    }
+  }
+}
+
+// Навигация по зонам (добавим в глобальные стили или прямо сюда)
+.zone-nav {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  display: flex;
+  gap: 10px;
+  z-index: 100;
+  background: rgba(24, 24, 27, 0.6);
+  padding: 6px;
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  button {
+    background: transparent;
+    border: none;
+    color: $text-muted;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover { color: $text-main; }
+    
+    &.active {
+      background: rgba(139, 92, 246, 0.2);
+      color: #a78bfa;
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+    }
+  }
+}

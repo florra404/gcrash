@@ -1,0 +1,174 @@
+// src/styles/AddGameModal.scss
+@use './variables' as *;
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 400px;
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid rgba($accent, 0.3);
+  box-shadow: 0 0 40px rgba($accent, 0.1);
+
+  h2 {
+    color: $text-main;
+    margin-bottom: 20px;
+    font-size: 22px;
+    text-shadow: 0 0 10px rgba($accent, 0.5);
+  }
+
+  .input-group {
+    margin-bottom: 20px;
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: $text-muted;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    input, select {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: $text-main;
+      padding: 12px 16px;
+      border-radius: 8px;
+      outline: none;
+      transition: border 0.3s ease;
+
+      &:focus {
+        border-color: $accent;
+        box-shadow: 0 0 10px rgba($accent, 0.2);
+      }
+    }
+  }
+
+  .search-group {
+    .oracle-input-wrapper {
+      display: flex;
+      gap: 10px;
+
+      input {
+        flex: 1;
+      }
+
+      .btn-oracle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(139, 92, 246, 0.1);
+        border: 1px solid rgba(139, 92, 246, 0.4);
+        color: #a78bfa;
+        padding: 0 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+
+        &:hover:not(:disabled) {
+          background: rgba(139, 92, 246, 0.3);
+          box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+          color: #fff;
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+
+        // Анимация крутящегося лоадера
+        .spinner {
+          animation: spin 1s linear infinite;
+        }
+      }
+    }
+  }
+
+// Глобальная анимация вращения (если её еще нет, добавь в самый конец файла)
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+
+    button {
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: $text-muted;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: $text-main;
+      }
+    }
+
+    .btn-submit {
+      background: rgba($accent, 0.2);
+      border: 1px solid $accent;
+      color: $accent-hover;
+      box-shadow: 0 0 15px rgba($accent, 0.2);
+
+      &:hover {
+        background: $accent;
+        color: #fff;
+        box-shadow: 0 0 25px $accent;
+      }
+    }
+  }
+}
+
+// Кнопка вызова модалки (разместим ее в углу экрана)
+.add-trigger-btn {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(24, 24, 27, 0.6);
+  border: 1px solid rgba($accent, 0.5);
+  color: $text-main;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.1) rotate(90deg);
+    background: rgba($accent, 0.2);
+    box-shadow: 0 0 20px rgba($accent, 0.4);
+  }
+}

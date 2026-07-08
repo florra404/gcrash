@@ -1,0 +1,43 @@
+// src/styles/global.scss
+@use './variables' as *;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: $bg-base;
+  color: $text-main;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; // Убираем скролл, чтобы было как в ПК-проге
+  user-select: none; // Запрещаем выделять текст мышкой
+}
+
+#root {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+// Глобальный класс для стеклянных панелей
+.glass-panel {
+  background: $bg-surface;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid $glass-border;
+  box-shadow: $glass-shadow;
+}
+
+.space-canvas {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  // Радиальный градиент: в центре темно-фиолетовый оттенок, по краям - абсолютная тьма
+  background: radial-gradient(circle at 50% 50%, #13111c 0%, $bg-base 100%);
+}

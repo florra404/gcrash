@@ -1,0 +1,15 @@
+// src/styles/_variables.scss
+
+// Цветовая палитра
+$bg-base: #09090b; // Очень глубокий темный цвет
+$bg-surface: rgba(24, 24, 27, 0.6); // Цвет панелей
+$accent: #8b5cf6; // Неоновый фиолетовый акцент
+$accent-hover: #a78bfa;
+
+// Текст
+$text-main: #f8fafc;
+$text-muted: #a1a1aa;
+
+// Эффект стекла (Glassmorphism)
+$glass-border: rgba(255, 255, 255, 0.08);
+$glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);

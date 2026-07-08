@@ -1,0 +1,54 @@
+// src/styles/ContextMenu.scss
+@use './variables' as *;
+
+.custom-context-menu {
+  position: absolute;
+  z-index: 9999; // Поверх всего приложения
+  min-width: 200px;
+  padding: 8px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba($accent, 0.3);
+
+  .menu-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.05);
+    margin: 4px 0;
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    color: $text-main;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+
+    // Специфичные эффекты для кнопок при наведении
+    &.action-complete:hover {
+      background: rgba(234, 179, 8, 0.15); // Золотой неон
+      color: #eab308;
+    }
+
+    &.action-freeze:hover {
+      background: rgba(56, 189, 248, 0.15); // Ледяной синий
+      color: #38bdf8;
+    }
+
+    &.action-delete {
+      color: #ef4444; // Красный текст по умолчанию
+      &:hover {
+        background: rgba(239, 68, 68, 0.15); // Красный неон
+      }
+    }
+  }
+}

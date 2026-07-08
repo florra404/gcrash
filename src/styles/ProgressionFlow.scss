@@ -1,0 +1,200 @@
+// src/styles/ProgressionFlow.scss
+@use './variables' as *;
+
+.flow-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 350px; // Дал чуть больше пространства
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 60px;
+  z-index: 20;
+  overflow-x: auto; // Включаем плавный горизонтальный скролл
+  overflow-y: hidden;
+
+  // Прячем уродливый системный скроллбар
+  &::-webkit-scrollbar {
+    display: none; 
+  }
+}
+
+// Светящаяся траектория
+.flow-track {
+  position: absolute;
+  bottom: 92px; // Точно подгоняем под точки привязки
+  left: 0;
+  width: max(100vw, 3000px); // Делаем линию бесконечной при скролле
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba($accent, 0.8) 20%, rgba($accent, 0.8) 80%, transparent 100%);
+  box-shadow: 0 0 15px $accent;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.flow-items {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  min-width: 100%;
+  padding: 0 50px;
+  z-index: 2;
+  // Убрали justify-content: center, чтобы при добавлении игр они росли вправо
+}
+
+.game-card {
+  position: relative;
+  width: 280px;
+  min-height: 180px; // Задаем минимальную высоту, чтобы картинке было где разгуляться
+  flex-shrink: 0;
+  cursor: grab;
+  transition: transform 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    
+    // При наведении картинка внутри увеличивается и становится ярче
+    .card-visuals .card-bg {
+      transform: scale(1.08);
+      opacity: 0.6;
+    }
+  }
+
+  &.priority-high {
+    .card-visuals {
+      border-top: 2px solid $accent;
+      box-shadow: 0 -10px 30px rgba($accent, 0.1);
+    }
+  }
+
+  &.is-dragging {
+    transform: scale(1.05) translateY(-10px) !important;
+    z-index: 999;
+    
+    .card-visuals {
+      border-color: $accent;
+      box-shadow: 0 15px 40px rgba($accent, 0.4);
+    }
+
+    .anchor-point {
+      opacity: 0;
+    }
+  }
+
+  // --- МАГИЯ КАРТИНОК И СТЕКЛА ---
+  .card-visuals {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden; // Картинка не вылезет за рамки
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(15, 15, 20, 0.85);
+
+    .card-bg {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.3; // Глушим картинку, чтобы не мешала тексту
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+    }
+
+    .card-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      // Градиент: сверху прозрачно, снизу абсолютно черный (для читаемости названия)
+      background: linear-gradient(180deg, rgba(9, 9, 11, 0.1) 0%, rgba(9, 9, 11, 0.95) 100%);
+    }
+  }
+
+  // --- СЛОЙ С ТЕКСТОМ ---
+  .card-content {
+    position: relative;
+    z-index: 2; // Текст поверх картинки
+    padding: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      
+      .status { color: $accent-hover; text-shadow: 0 0 10px rgba($accent, 0.5); }
+      .progress { color: #fff; }
+    }
+
+    .card-body {
+      margin-top: 40px; // Сдвигаем название вниз
+
+      .game-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 12px;
+        line-height: 1.2;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        .tag {
+          font-size: 11px;
+          padding: 4px 8px;
+          background: rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(4px);
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          border-radius: 4px;
+          color: #e4e4e7;
+        }
+      }
+    }
+  }
+
+  .anchor-point {
+    position: absolute;
+    bottom: -36px; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background: $bg-base;
+    border: 2px solid $accent;
+    border-radius: 50%;
+    box-shadow: 0 0 10px $accent;
+    transition: opacity 0.2s ease;
+  }
+
+  &.dimmed {
+    opacity: 0.15; // Почти невидимая
+    filter: grayscale(100%); // Полностью серая
+    pointer-events: none; // Нельзя перетаскивать и кликать
+    transform: scale(0.95); // Слегка отдаляется
+    
+    .card-visuals {
+      border-color: transparent;
+      box-shadow: none;
+    }
+    
+    .anchor-point {
+      opacity: 0.2;
+      background: #333;
+      border-color: #555;
+      box-shadow: none;
+    }
+  }
+}
